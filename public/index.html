@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bharat Guide AI — Your Indian Travel Companion</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Noto+Sans:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Decorative background elements -->
+  <div class="bg-pattern"></div>
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+  <div class="bg-glow bg-glow-3"></div>
+
+  <div class="app-container">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-left">
+        <div class="logo">
+          <span class="logo-icon">🪔</span>
+          <div class="logo-text">
+            <span class="logo-title">Bharat Guide AI</span>
+            <span class="logo-tagline">Your Intelligent Travel Companion</span>
+          </div>
+        </div>
+      </div>
+      <div class="header-right">
+        <div class="status-indicator" id="statusIndicator">
+          <span class="status-dot"></span>
+          <span class="status-text" id="statusText">Ready</span>
+        </div>
+        <button class="icon-btn" id="clearBtn" title="New Conversation">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 .49-3.51"></path></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Language selector bar -->
+    <div class="lang-bar">
+      <span class="lang-label">🌐 Language:</span>
+      <div class="lang-scroll">
+        <button class="lang-btn active" data-lang="en-IN" data-voice-lang="en-IN">English</button>
+        <button class="lang-btn" data-lang="hi-IN" data-voice-lang="hi-IN">हिन्दी</button>
+        <button class="lang-btn" data-lang="te-IN" data-voice-lang="te-IN">తెలుగు</button>
+        <!-- <button class="lang-btn" data-lang="ta-IN" data-voice-lang="ta-IN">தமிழ்</button>
+        <button class="lang-btn" data-lang="kn-IN" data-voice-lang="kn-IN">ಕನ್ನಡ</button>
+        <button class="lang-btn" data-lang="ml-IN" data-voice-lang="ml-IN">മലയാളം</button>
+        <button class="lang-btn" data-lang="bn-IN" data-voice-lang="bn-IN">বাংলা</button>
+        <button class="lang-btn" data-lang="mr-IN" data-voice-lang="mr-IN">मराठी</button>
+        <button class="lang-btn" data-lang="pa-IN" data-voice-lang="pa-IN">ਪੰਜਾਬੀ</button>
+        <button class="lang-btn" data-lang="gu-IN" data-voice-lang="gu-IN">ગુજરાતી</button> -->
+      </div>
+    </div>
+
+    <!-- Chat area -->
+    <main class="chat-area" id="chatArea">
+      <!-- Welcome message -->
+      <div class="welcome-card" id="welcomeCard">
+        <div class="welcome-emoji">🇮🇳</div>
+        <h2 class="welcome-title">Namaste! I'm Bharat Guide AI</h2>
+        <p class="welcome-sub">Your smart travel companion for exploring incredible India.</p>
+        <div class="suggestion-chips">
+          <button class="chip" data-msg="What are the must-visit places in Rajasthan?">🏰 Rajasthan forts</button>
+          <button class="chip" data-msg="I'm near Charminar. Where should I eat?">🍜 Food near me</button>
+          <button class="chip" data-msg="Best beaches in Goa for families?">🏖️ Goa beaches</button>
+          <button class="chip" data-msg="How do I get from Delhi to Agra to see Taj Mahal?">🕌 Taj Mahal trip</button>
+          <button class="chip" data-msg="What festivals are happening in India this month?">🎉 Festivals</button>
+          <button class="chip" data-msg="Tell me about Kerala backwaters">🌿 Kerala</button>
+        </div>
+      </div>
+
+      <!-- Messages will be injected here -->
+      <div id="messagesContainer"></div>
+    </main>
+
+    <!-- Input area -->
+    <footer class="input-area">
+      <div class="input-row">
+        <div class="text-input-wrap">
+          <input
+            type="text"
+            id="textInput"
+            class="text-input"
+            placeholder="Ask me anything about travelling India..."
+            autocomplete="off"
+          />
+        </div>
+        <button class="send-btn" id="sendBtn" title="Send">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+        </button>
+        <button class="mic-btn" id="micBtn" title="Hold to speak">
+          <span class="mic-rings"></span>
+          <svg class="mic-icon" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2H3v2a9 9 0 0 0 8 8.94V22H8v2h8v-2h-3v-1.06A9 9 0 0 0 21 12v-2h-2z"/></svg>
+        </button>
+      </div>
+      <div class="voice-hint" id="voiceHint">
+        <span id="voiceHintText">Tap the mic to speak</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Speaking wave overlay (shown when AI is talking) -->
+  <div class="speaking-overlay" id="speakingOverlay">
+    <div class="wave-container">
+      <span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <p>Bharat Guide AI is speaking…</p>
+    <button class="stop-speaking-btn" id="stopSpeakingBtn">Stop</button>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
